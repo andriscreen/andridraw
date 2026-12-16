@@ -216,7 +216,7 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       Sitemap({
-        hostname: "https://excalidraw.com",
+        hostname: envVars.VITE_APP_SITE_URL || "https://andraw.vercel.app",
         outDir: "build",
         exclude: ["/404"],
         changefreq: "monthly",
@@ -376,10 +376,10 @@ export default defineConfig(({ mode }) => {
           maximumFileSizeToCacheInBytes: 2.3 * 1024 ** 2, // 2.3MB
         },
         manifest: {
-          short_name: "Excalidraw",
-          name: "Excalidraw",
+          short_name: "Andraw",
+          name: "Andraw - Draw Ideas. Build Connections.",
           description:
-            "Excalidraw is a whiteboard tool that lets you easily sketch diagrams that have a hand-drawn feel to them.",
+            "An online whiteboard and diagramming tool for sketching ideas and building connections.",
           icons: [
             {
               src: "android-chrome-192x192.png",
@@ -387,64 +387,28 @@ export default defineConfig(({ mode }) => {
               type: "image/png",
             },
             {
-              src: "apple-touch-icon.png",
-              type: "image/png",
-              sizes: "180x180",
-            },
-            {
-              src: "favicon-32x32.png",
-              sizes: "32x32",
+              src: "android-chrome-512x512.png",
+              sizes: "512x512",
               type: "image/png",
             },
             {
-              src: "favicon-16x16.png",
-              sizes: "16x16",
+              src: "maskable_icon_x512.png",
+              sizes: "512x512",
               type: "image/png",
+              purpose: "maskable",
             },
           ],
           start_url: "/",
-          id: "excalidraw",
+          id: "/",
           display: "standalone",
-          theme_color: "#121212",
-          background_color: "#ffffff",
+          theme_color: "#F8FAFC",
+          background_color: "#FFFFFF",
           file_handlers: [
             {
               action: "/",
               accept: {
                 "application/vnd.excalidraw+json": [".excalidraw"],
               },
-            },
-          ],
-          screenshots: [
-            {
-              src: "/screenshots/virtual-whiteboard.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/wireframe.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/illustration.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/shapes.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/collaboration.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/export.png",
-              type: "image/png",
-              sizes: "462x945",
             },
           ],
         },

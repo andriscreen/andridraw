@@ -34,17 +34,21 @@ import type { SyncableExcalidrawElement } from "./syncable";
 // private
 // -----------------------------------------------------------------------------
 
-let FIREBASE_CONFIG: Record<string, any>;
-try {
-  FIREBASE_CONFIG = JSON.parse(import.meta.env.VITE_APP_FIREBASE_CONFIG);
-} catch (error: any) {
-  console.warn(
-    `Error JSON parsing firebase config. Supplied value: ${
-      import.meta.env.VITE_APP_FIREBASE_CONFIG
-    }`,
-  );
-  FIREBASE_CONFIG = {};
-}
+const parseFirebaseConfig = (): Record<string, any> => {
+  const config = import.meta.env.VITE_APP_FIREBASE_CONFIG;
+  if (!config) {
+    return {};
+  }
+
+  try {
+    return JSON.parse(config);
+  } catch (error: unknown) {
+    console.warn("Error parsing Firebase config.", error);
+    return {};
+  }
+};
+
+const FIREBASE_CONFIG = parseFirebaseConfig();
 
 const lazy = <T>(load: () => Promise<T>) => {
   let promise: Promise<T> | null = null;

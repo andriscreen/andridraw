@@ -14,21 +14,6 @@
     margin-inline-start: auto;
   }
 
-  .encrypted-icon {
-    border-radius: var(--space-factor);
-    color: var(--color-primary);
-    margin-top: auto;
-    margin-bottom: auto;
-    margin-inline-start: auto;
-    margin-inline-end: 0.6em;
-    z-index: var(--zIndex-layerUI);
-
-    svg {
-      width: 1.2rem;
-      height: 1.2rem;
-    }
-  }
-
   .dropdown-menu-container {
     .dropdown-menu-item {
       &.active-collab {
@@ -78,6 +63,32 @@
       color: var(--color-danger-text);
     }
   }
+}
+
+.andraw-logo {
+  display: block;
+  height: auto;
+  max-width: min(15rem, 72vw);
+  width: 15rem;
+}
+
+.andraw-tagline {
+  color: #14233b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: -1.25rem 0 0;
+  text-align: center;
+}
+
+.theme--dark .andraw-tagline {
+  color: #f8fafc;
+}
+
+.andraw-attribution {
+  color: var(--color-gray-60);
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .excalidraw-app.is-collaborating {
